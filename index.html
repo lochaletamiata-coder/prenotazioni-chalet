@@ -439,16 +439,18 @@ function cambiaData(){
   document.getElementById('bodyCena').innerHTML='';
   nP=0;nC=0;
   resetTavoli('p');resetTavoli('c');
+  aggiornaCoperti();
   fetch(SCRIPT_URL+'?action=carica&data='+encodeURIComponent(data))
     .then(r=>r.json())
     .then(res=>{
+      if(data!==dataCorrente)return;
       if(res.success){
         res.prenotazioni.forEach(p=>addRiga(p.servizio==='pranzo'?'pranzo':'cena',p));
         setTimeout(function(){aggiornaMappaServizio('p');aggiornaMappaServizio('c');},100);
         setSyncStatus('Caricato: '+data,'ok');
       } else {setSyncStatus('Nuovo giorno: '+data,'ok');}
     })
-    .catch(()=>setSyncStatus('Pronto','ok'));
+    .catch(()=>{if(data===dataCorrente)setSyncStatus('Pronto','ok');});
 }
 
 function salvaRiga(id,tipo){
