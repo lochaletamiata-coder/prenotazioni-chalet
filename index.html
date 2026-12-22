@@ -123,6 +123,7 @@
   .pop .pa button{flex:1;padding:11px;border-radius:8px;font-family:'DM Sans';font-weight:700;font-size:13px;cursor:pointer;border:2px solid var(--verde);}
   .tav-btn{cursor:pointer;}
   @media screen and (min-width:769px) and (max-width:1000px){.servizio{grid-template-columns:minmax(0,1fr) 270px;--tw:48px;}}
+  .sez-data{color:#B08A2E;white-space:nowrap;}
   @page{size:A4 landscape;margin:8mm;}
   @media print{
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
@@ -194,7 +195,7 @@
 
 <div class="servizio">
   <div class="pren-col">
-    <div class="sez-hdr"><div class="sez-ico">&#9728;&#65039;</div><div><div class="sez-tit">Prenotazioni Pranzo</div><div class="sez-sub">Servizio 11:30 &rarr; 15:30</div></div></div>
+    <div class="sez-hdr"><div class="sez-ico">&#9728;&#65039;</div><div><div class="sez-tit">Prenotazioni Pranzo <span class="sez-data"></span></div><div class="sez-sub">Servizio 11:30 &rarr; 15:30</div></div></div>
     <div class="cop">
       <div><div class="cop-v" id="cp-p">0</div><div class="cop-l">Prenotaz.</div></div>
       <div><div class="cop-v" id="cp-a">0</div><div class="cop-l">Adulti</div></div>
@@ -308,7 +309,7 @@
 
 <div class="servizio">
   <div class="pren-col">
-    <div class="sez-hdr"><div class="sez-ico">&#127769;</div><div><div class="sez-tit">Prenotazioni Cena</div><div class="sez-sub">Servizio 19:00 &rarr; 22:30</div></div></div>
+    <div class="sez-hdr"><div class="sez-ico">&#127769;</div><div><div class="sez-tit">Prenotazioni Cena <span class="sez-data"></span></div><div class="sez-sub">Servizio 19:00 &rarr; 22:30</div></div></div>
     <div class="cop">
       <div><div class="cop-v" id="cc-p">0</div><div class="cop-l">Prenotaz.</div></div>
       <div><div class="cop-v" id="cc-a">0</div><div class="cop-l">Adulti</div></div>
@@ -508,7 +509,9 @@ setInterval(function(){if(Object.keys(CODA).length)svuotaCoda();},20000);
 // in alto a destra: il giorno delle prenotazioni, non quello di oggi
 function scriviDataTitolo(d){
   const m=/^(\d\d)-(\d\d)-(\d{4})$/.exec(d);if(!m)return;
-  document.getElementById('dataOggi').textContent=new Date(+m[3],m[2]-1,+m[1]).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+  const t=new Date(+m[3],m[2]-1,+m[1]).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+  document.getElementById('dataOggi').textContent=t;
+  document.querySelectorAll('.sez-data').forEach(function(e){e.textContent='· '+t;});
 }
 let caricoN=0;
 function cambiaData(){
