@@ -160,7 +160,15 @@
     .pren-col td select,.pren-col td input{min-width:0!important;width:100%!important;}
     .pren-col ::placeholder{color:transparent;}
     tr{page-break-inside:avoid;}
+    .pren-col td:has(.pv) input,.pren-col td:has(.pv) select{display:none!important;}
+    .pv{display:block!important;white-space:normal;overflow-wrap:anywhere;line-height:1.2;}
+    .pren-col td:nth-child(8) .pv{font-weight:700;color:#1A3A2A;font-size:10px;text-align:center;}
+    .pren-col td:nth-child(11) .pv{font-size:10px;}
+    .pren-col th:nth-child(3),.pren-col th:nth-child(4){width:70px!important;}
+    .pren-col th:nth-child(9){width:72px!important;}
+    .pren-col td{vertical-align:top;}
   }
+  .pv{display:none;}
 </style>
 </head>
 <body>
@@ -188,7 +196,7 @@
 
 <div class="toolbar">
   <div class="stag"><button id="bInv" onclick="setStagione('inverno')">❄️ Inverno</button><button id="bEst" onclick="setStagione('estate')">☀️ Estate</button></div>
-  <button class="btn btn-p" onclick="window.print()">Stampa</button>
+  <button class="btn btn-p" onclick="stampa()">Stampa</button>
   <button class="btn btn-o" onclick="resetTavoli('p');resetTavoli('c')">Reset Mappe</button>
   <button class="btn btn-o" id="btnInstalla" style="display:none" onclick="installaApp()">📲 Installa app</button>
 </div>
@@ -513,6 +521,19 @@ function scriviDataTitolo(d){
   document.getElementById('dataOggi').textContent=t;
   document.querySelectorAll('.sez-data').forEach(function(e){e.textContent='· '+t;});
 }
+// In stampa le caselle diventano testo che va a capo (note lunghe non tagliate)
+function preparaStampa(){
+  togliStampa();
+  document.querySelectorAll('.pren-col tbody td').forEach(function(td){
+    const c=td.querySelector('input,select');if(!c)return;
+    const v=c.tagName==='SELECT'?(c.value?c.options[c.selectedIndex].text:''):c.value;
+    const d=document.createElement('div');d.className='pv';d.textContent=v||(c.tagName==='SELECT'?'--':'');td.appendChild(d);
+  });
+}
+function togliStampa(){document.querySelectorAll('.pv').forEach(function(e){e.remove();});}
+function stampa(){preparaStampa();window.print();}
+window.addEventListener('beforeprint',preparaStampa);
+window.addEventListener('afterprint',togliStampa);
 let caricoN=0;
 function cambiaData(){
   const data=getDataFoglio();
