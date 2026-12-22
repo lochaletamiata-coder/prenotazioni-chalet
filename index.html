@@ -505,11 +505,17 @@ async function svuotaCoda(){
 window.addEventListener('online',function(){svuotaCoda();});
 setInterval(function(){if(Object.keys(CODA).length)svuotaCoda();},20000);
 
+// in alto a destra: il giorno delle prenotazioni, non quello di oggi
+function scriviDataTitolo(d){
+  const m=/^(\d\d)-(\d\d)-(\d{4})$/.exec(d);if(!m)return;
+  document.getElementById('dataOggi').textContent=new Date(+m[3],m[2]-1,+m[1]).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+}
 let caricoN=0;
 function cambiaData(){
   const data=getDataFoglio();
   if(!data){setSyncStatus('Seleziona una data','');return;}
   dataCorrente=data;const giro=++caricoN;
+  scriviDataTitolo(data);
   setSyncStatus('Caricamento...','');avviso('avvCarica','');
   document.getElementById('bodyPranzo').innerHTML='';
   document.getElementById('bodyCena').innerHTML='';
